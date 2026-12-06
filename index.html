@@ -123,12 +123,15 @@ body.heavy .float{animation:none}
 .q button{font:600 13px var(--body);background:none;color:var(--text);border:1px solid var(--line);border-radius:99px;padding:5px 11px;cursor:pointer}
 #ask input{width:100%;box-sizing:border-box;background:var(--ink);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px;font:16px var(--body)}
 footer{padding-bottom:110px}
+#snd{position:fixed;z-index:30;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--text);border-color:var(--line);padding:8px 15px;font-size:13px}
+.hud{font:600 13px ui-monospace,Menlo,monospace;color:var(--cyan);text-align:center;min-height:1.6em;margin:0}
 @media(max-width:680px){.about{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 
 <canvas id="space" aria-hidden="true"></canvas>
 <div id="bar"></div>
+<button class="btn" id="snd" type="button" aria-pressed="true">Sound: ON</button>
 <button class="btn" id="grav" type="button" aria-pressed="false">Gravity: OFF</button>
 <button class="btn" id="askBtn" type="button" aria-expanded="false">Ask Ultron</button>
 <div id="ask" role="dialog" aria-label="Ultron site guide" hidden>
@@ -141,6 +144,7 @@ footer{padding-bottom:110px}
   <div class="planet p1" aria-hidden="true"></div><div class="planet p2" aria-hidden="true"></div>
   <nav class="wrap"><b>Rohit.</b><div><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div></nav>
   <div class="wrap">
+    <p class="hud" id="hud" aria-hidden="true">&gt; AI system online</p>
     <div class="stage" id="stage"><canvas id="c" aria-hidden="true"></canvas><h1 id="name"></h1></div>
     <div class="intro">
       <p>Hi, I'm Rohit Mishra, a B.Tech CSE (AI &amp; ML) student who loves to <span class="type" id="typed">learn new things</span></p>
@@ -189,6 +193,38 @@ const ME = {
 const $ = id => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let heavy = false, warp = 0;
+/* ===== SOUNDS (made in the browser, no audio files) ===== */
+let ac = null, soundOn = true; const lastPlay = {};
+function tone(f1, f2, dur, type = "sine", vol = .12, delay = 0) {
+  if (!soundOn || !ac || ac.state !== "running") return;
+  const t = ac.currentTime + delay, o = ac.createOscillator(), v = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(vol, t + .012); v.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(v).connect(ac.destination); o.start(t); o.stop(t + dur + .02);
+}
+const gate = (k, ms) => { const n = performance.now(); if (n - (lastPlay[k] || 0) < ms) return false; lastPlay[k] = n; return true; };
+const sfx = {
+  pop: f => tone(f, f*2.2, .13, "sine", .18),
+  clack: () => { if (gate("clack", 90)) tone(900 + Math.random()*700, 500, .05, "triangle", .06); },
+  gravityOn: () => { tone(900, 60, 1, "sawtooth", .1); tone(450, 40, 1, "square", .04); },
+  crash: () => { for (let i = 0; i < 7; i++) tone(150 - i*10, 35, .22, i % 2 ? "square" : "triangle", .13, i*.09); },
+  gravityOff: () => { tone(80, 1100, 1.1, "sine", .14); tone(120, 1650, 1.1, "triangle", .06, .08); },
+  sparkle: () => { for (let i = 0; i < 9; i++) tone(700 + Math.random()*2200, 3000, .09, "sine", .07, i*.04); },
+  shimmer: () => { if (gate("shim", 140)) tone(1500 + Math.random()*900, 2600, .08, "sine", .035); },
+  planet: k => [0, 4, 7, 12].forEach((n, i) => { const f = 330 * 2 ** ((n + k*2)/12); tone(f, f, .35, "triangle", .09, i*.08); }),
+  warp: () => tone(160, 1400, .5, "sawtooth", .05),
+  boot: () => [440, 660, 880, 1320].forEach((f, i) => tone(f, f, .09, "square", .05, i*.1)),
+  shut: () => [880, 440].forEach((f, i) => tone(f, f, .09, "square", .05, i*.1)),
+  key: () => tone(1800, 1200, .03, "square", .03),
+  ding: () => { tone(1320, 1320, .3, "sine", .12); tone(1760, 1760, .4, "sine", .1, .12); },
+  hover: () => { if (gate("hov", 70)) tone(620, 760, .05, "sine", .04); }
+};
+function wake() {
+  const C = window.AudioContext || window.webkitAudioContext;
+  if (!ac && C) ac = new C();
+  if (ac && ac.state === "suspended") ac.resume();
+}
+addEventListener("pointerdown", wake, true); addEventListener("keydown", wake, true);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 $("name").textContent = ME.name.toUpperCase();
 $("initial").textContent = ME.name[0];
@@ -313,11 +349,31 @@ if (!calm) {
       const nx = dx/q, ny = dy/q;
       a.x -= nx*over/2; a.y -= ny*over/2; b.x += nx*over/2; b.y += ny*over/2;
       const v = (a.vx-b.vx)*nx + (a.vy-b.vy)*ny;
+      if (v > 1.2) sfx.clack();
       if (v > 0) { a.vx -= v*nx; a.vy -= v*ny; b.vx += v*nx; b.vy += v*ny; }
     }
     for (const o of orbs) o.e.style.transform = `translate(${o.x-o.r}px,${o.y-o.r}px)`;
     requestAnimationFrame(step);
   })();
+}
+
+/* neural network */
+let nodes = [], ptr = {x:-999, y:-999};
+addEventListener("pointermove", e => ptr = {x:e.clientX, y:e.clientY}, {passive:true});
+function neural(t) {
+  if (!nodes.length) nodes = Array.from({length: innerWidth < 600 ? 28 : 60}, () => ({x:Math.random()*innerWidth, y:Math.random()*innerHeight, vx:(Math.random()-.5)*.5, vy:(Math.random()-.5)*.5}));
+  for (const n of nodes) { n.x = (n.x + n.vx + sc.width) % sc.width; n.y = (n.y + n.vy + sc.height) % sc.height; }
+  const all = [...nodes, ptr];
+  s.lineWidth = 1; s.strokeStyle = "#4de3ff"; s.fillStyle = "#4de3ff";
+  for (let i = 0; i < nodes.length; i++) {
+    const a = nodes[i]; s.globalAlpha = .7; s.fillRect(a.x-1.5, a.y-1.5, 3, 3);
+    for (let j = i+1; j < all.length; j++) {
+      const b = all[j], q = Math.hypot(a.x-b.x, a.y-b.y);
+      if (q > 130) continue;
+      s.globalAlpha = (1 - q/130) * .35; s.beginPath(); s.moveTo(a.x,a.y); s.lineTo(b.x,b.y); s.stroke();
+      if ((i*7 + j) % 11 === 0) { const f = (t/900 + i*.13) % 1; s.globalAlpha = .9; s.fillRect(a.x+(b.x-a.x)*f-1.5, a.y+(b.y-a.y)*f-1.5, 3, 3); }
+    }
+  }
 }
 
 /* starfield with shooting stars */
@@ -335,6 +391,7 @@ function night(t) {
   }
   if (calm) return;
   warp *= .95; if (warp > .01) for (const p of stars) p.y -= warp*p.z*30;
+  neural(t);
   if (!shot && Math.random() < .006) shot = {x:Math.random()*sc.width, y:Math.random()*sc.height*.5, life:1};
   if (shot) {
     s.globalAlpha = Math.max(shot.life,0); s.strokeStyle = "#4de3ff"; s.lineWidth = 2;
@@ -407,6 +464,46 @@ say("Hello. I'm Ultron's guide mode. What do you want to know about Rohit?");
 $("form").onsubmit = e => { e.preventDefault(); const q = $("msg").value.trim(); if (q) answer(q); $("msg").value = ""; };
 $("askBtn").onclick = () => { const open = $("ask").hidden; $("ask").hidden = !open; $("askBtn").setAttribute("aria-expanded", open); $("askBtn").textContent = open ? "Close" : "Ask Ultron"; };
 document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => warp = calm ? 0 : 1));
+
+/* connect sounds to actions (runs after the other handlers are set) */
+const on = (node, type, fn) => node.addEventListener(type, fn);
+orbs.forEach((o, k) => { const f = 260 + k*38; on(o.e, "pointerdown", () => { wake(); sfx.pop(f); }); on(o.e, "pointerenter", () => sfx.pop(f)); });
+on($("grav"), "click", () => {
+  wake();
+  setTimeout(() => { if (heavy) { sfx.gravityOn(); } else sfx.gravityOff(); }, 30);
+  clearTimeout(window.crashT); window.crashT = setTimeout(() => { if (heavy) sfx.crash(); }, 950);
+});
+on($("boom"), "click", () => { wake(); setTimeout(sfx.sparkle, 30); });
+on($("stage"), "pointermove", sfx.shimmer);
+worlds.forEach((w, k) => on(w, "click", () => { wake(); sfx.planet(k); }));
+document.querySelectorAll("nav a, .btns a").forEach(a => on(a, "click", () => { wake(); sfx.warp(); }));
+on($("askBtn"), "click", () => { wake(); setTimeout(() => $("ask").hidden ? sfx.shut() : sfx.boot(), 30); if ($("ask").hidden && window.speechSynthesis) speechSynthesis.cancel(); });
+on($("msg"), "keydown", sfx.key);
+on($("copy"), "click", () => { wake(); sfx.ding(); });
+document.querySelectorAll(".card, .tile, .chips li, .links a").forEach(e => on(e, "pointerenter", sfx.hover));
+function speak(text) {
+  if (!soundOn || !window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.pitch = .6; u.rate = 1; u.lang = "en-IN"; speechSynthesis.speak(u);
+}
+const reply = () => setTimeout(() => { sfx.boot(); const m = $("log").lastElementChild; if (m) speak(m.textContent); }, 60);
+on($("quick"), "click", e => { if (e.target.tagName === "BUTTON") { wake(); reply(); } });
+on($("form"), "submit", reply);
+$("snd").onclick = () => {
+  soundOn = !soundOn; $("snd").textContent = "Sound: " + (soundOn ? "ON" : "OFF"); $("snd").setAttribute("aria-pressed", soundOn);
+  if (soundOn) { wake(); setTimeout(sfx.ding, 50); } else if (window.speechSynthesis) speechSynthesis.cancel();
+};
+
+/* AI status line */
+const HUD = ["AI system online", "Neural network: active", "Scanning visitor... welcome", "Loading Rohit's skills... done"];
+let hi = 0;
+if (!calm) setInterval(() => {
+  const text = HUD[++hi % HUD.length]; let n = 0;
+  const run = setInterval(() => {
+    $("hud").textContent = "> " + text.slice(0, ++n) + [..."01#$%&"][n % 6];
+    if (n >= text.length) { clearInterval(run); $("hud").textContent = "> " + text; }
+  }, 35);
+}, 3500);
 
 /* scroll effects */
 addEventListener("scroll", () => $("bar").style.transform = `scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)||0})`, {passive:true});
