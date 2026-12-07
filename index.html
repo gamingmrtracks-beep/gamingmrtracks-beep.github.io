@@ -160,6 +160,37 @@ footer{padding-bottom:110px}
   </div></section>
   <section id="skills"><h2>Skills in zero gravity</h2><p class="note">Drag a bubble and throw it.</p><div id="field"></div></section>
   <section id="work"><h2>Project universe</h2><p class="note">Drag to spin. Tap a planet.</p><div id="uni"></div><div id="info" aria-live="polite"></div><div class="projects" id="projectList"></div></section>
+  <section id="blindstick">
+    <h2>Smart Blind Stick</h2>
+    <p class="note">A B.Tech team project by Rohit Mishra, Rishabh Singh, Ujjwal Tripathi and Suryansh Srivastav. Supervisor: Mr. Anil Singh. Ongoing.</p>
+    <style>
+      .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+      .shots figure{margin:0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+      .shots img{display:block;width:100%;height:320px;object-fit:contain;background:#07061a}
+      .shots figcaption{padding:12px 16px;color:var(--mute);font-size:14px}
+      .shots .lead{grid-column:1/-1}
+      .shots .lead img{height:auto}
+      .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
+      .flow div{min-width:0;border:1px solid var(--line);border-radius:18px;background:#16143acc;padding:18px}
+      .flow h3{margin:0 0 10px;font:500 16px var(--display);color:var(--cyan)}
+      .flow ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+      .flow .brain{border-color:var(--amber);box-shadow:0 0 30px #ffc85733}
+    </style>
+    <div class="shots">
+      <figure class="lead"><img src="group.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace('.jpg','.jpeg')}else this.parentNode.remove()" alt="The four team members holding the Smart Blind Stick"><figcaption>Our team at the second project review</figcaption></figure>
+      <figure><img src="present.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace('.jpg','.jpeg')}else this.parentNode.remove()" alt="Rohit presenting the project"><figcaption>Presenting the project</figcaption></figure>
+      <figure><img src="holding.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace('.jpg','.jpeg')}else this.parentNode.remove()" alt="Rohit standing with the full stick"><figcaption>The full prototype</figcaption></figure>
+      <figure><img src="stick.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace('.jpg','.jpeg')}else this.parentNode.remove()" alt="Close view of the stick with its sensors"><figcaption>Sensors fitted along the stick</figcaption></figure>
+      <figure><img src="bench.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace('.jpg','.jpeg')}else this.parentNode.remove()" alt="Circuit board and batteries on the workbench"><figcaption>Building the electronics</figcaption></figure>
+    </div>
+    <h3 style="margin:32px 0 0;font:500 20px var(--display)">How it works</h3>
+    <div class="flow">
+      <div><h3>1. Sense</h3><ul><li>Ultrasonic sensors (HC-SR04)</li><li>IR obstacle sensor</li><li>Water sensor</li><li>SOS button</li><li>GPS module (u-blox NEO-M8N)</li></ul></div>
+      <div class="brain"><h3>2. Decide</h3><ul><li>NodeMCU ESP32 reads the sensors and chooses the alert</li></ul></div>
+      <div><h3>3. Alert</h3><ul><li>Buzzer</li><li>Vibration motor</li><li>SIM900A GSM module for emergency alerts</li></ul></div>
+      <div><h3>Power</h3><ul><li>Two 18650 Li-ion batteries</li><li>LM2596 step-down converter</li></ul></div>
+    </div>
+  </section>
   <section id="journey"><h2>Training</h2><div class="projects" id="expList"></div></section>
   <section><h2>Education</h2><div class="projects" id="eduList"></div></section>
   <section><h2>Certifications</h2><ul class="chips" id="certList"></ul></section>
