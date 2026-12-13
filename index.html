@@ -145,17 +145,17 @@ footer{padding-bottom:110px}
   <div id="palList" role="listbox"></div>
   <div id="palFoot"><label for="vol">Volume</label><input id="vol" type="range" min="0" max="100"><span>Esc to close</span></div>
 </div></div>
-<div id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a><button class="btn ghost" type="button">Close</button></div>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#journey">Journey</a><a href="#ott">Paid OTT</a><a href="#contact">Contact</a><button class="btn ghost" type="button">Close</button></div>
 <div id="insp" hidden><div class="top"><button class="btn ghost" id="inspFull" type="button">Fullscreen</button><button class="btn" id="inspClose" type="button">Close crystal view</button></div><div id="spotInfo" hidden></div></div>
 <button class="btn" id="askBtn" type="button" aria-expanded="false">Ask Ultron</button>
 <div id="ask" role="dialog" aria-label="Ultron site guide" hidden>
-  <b>Ultron</b> <small>site guide with ready-made answers</small>
+  <div class="ask-hdr"><div class="ask-title"><b>Ultron</b><span class="ask-wave" id="ultronWave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><small>Indian voice site guide</small></div><button class="ask-vbtn" id="ultronVoiceBtn" type="button" aria-pressed="true" title="Toggle Ultron Indian voice">Voice: ON (IN)</button></div>
   <div id="log" aria-live="polite"></div>
   <div class="q" id="quick"></div>
-  <form id="form"><input id="msg" autocomplete="off" aria-label="Your question" placeholder="Ask about Rohit, then press Enter"></form>
+  <form id="form" class="ask-form"><input id="msg" autocomplete="off" aria-label="Your question" placeholder="Ask or tap Mic to speak..."><button class="ask-mic" id="micBtn" type="button" title="Speak to Ultron (Indian English / Hinglish)" aria-label="Speak to Ultron">🎙</button></form>
 </div>
 <header>
-  <nav class="wrap" aria-label="Main"><b>Rohit.</b><div><a href="#about"><small>02</small>About</a><a href="#skills"><small>03</small>Skills</a><a href="#work"><small>04</small>Projects</a><a href="#journey"><small>05</small>Journey</a><a href="#contact"><small>06</small>Contact</a></div><button id="menuBtn" type="button" aria-expanded="false">Menu</button></nav>
+  <nav class="wrap" aria-label="Main"><b>Rohit.</b><div><a href="#about"><small>02</small>About</a><a href="#skills"><small>03</small>Skills</a><a href="#work"><small>04</small>Projects</a><a href="#journey"><small>05</small>Journey</a><a href="#ott"><small>06</small>Paid OTT</a><a href="#contact"><small>07</small>Contact</a></div><button id="menuBtn" type="button" aria-expanded="false">Menu</button></nav>
   <div class="wrap hero">
     <p class="kicker">B.Tech CSE, AI &amp; ML. Prayagraj</p>
     <h1>Rohit <i>Mishra</i></h1>
@@ -238,6 +238,67 @@ footer{padding-bottom:110px}
   <section id="journey"><h2>Training</h2><div class="projects" id="expList"></div></section>
   <section><h2>Education</h2><div class="projects" id="eduList"></div></section>
   <section><h2>Certifications</h2><ul class="chips" id="certList"></ul></section>
+  <section id="ott">
+    <div class="ott-head">
+      <h2>Paid OTT</h2>
+      <span class="ott-live"><i aria-hidden="true"></i>Instant Delivery Active</span>
+    </div>
+    <p class="note">Instant order on WhatsApp. Apna number daalein aur seedha order karein.</p>
+    <div class="ott-grid">
+      <article class="card ott-card" id="ottCard" data-plan="Amazon Prime Video (6 Months - Just ₹299)" data-share="Amazon Prime Video (6 Months) - Just ₹299! Order directly on WhatsApp: https://gamingmrtracks-beep.github.io/#ott">
+        <div class="ott-glow" aria-hidden="true"></div>
+        <div class="ott-top">
+          <span class="ott-badge">6 Months Plan</span>
+          <span class="ott-tag">Best Deal</span>
+        </div>
+        <h3>Amazon Prime Video</h3>
+        <p class="ott-sub">6 Months Subscription &bull; Instant WhatsApp Delivery</p>
+        <div class="ott-price">
+          <span class="ott-just">Just</span>
+          <strong>₹299</strong>
+          <span class="ott-dur">/ 6 months</span>
+        </div>
+        <div class="ott-steps" aria-label="How ordering works">
+          <span><b>01</b> Enter Number</span>
+          <span><b>02</b> Tap Order</span>
+          <span><b>03</b> Fast Activation</span>
+        </div>
+        <div class="ott-form">
+          <label class="ott-label" for="ottPhone">Apna WhatsApp / Phone Number</label>
+          <input class="ott-input" id="ottPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. +91 98765 43210">
+          <p class="ott-err" id="ottErr" role="alert" hidden></p>
+          <a class="btn ott-btn" id="ottOrderBtn" href="https://wa.me/18125862243?text=Hi!%20Mujhe%20Amazon%20Prime%20Video%20(6%20Months%20-%20Just%20%E2%82%B9299)%20chahiye." target="_blank" rel="noopener">Order Now on WhatsApp<span class="arr" aria-hidden="true">→</span></a>
+          <button class="btn ghost ott-share" type="button">Copy Deal Link to Share</button>
+        </div>
+      </article>
+      <article class="card ott-card" id="intlCard" data-plan="International Number (Any Country - Lowest Price)" data-share="International Number Available (Any Country) in Lowest Price! Order directly on WhatsApp: https://gamingmrtracks-beep.github.io/#ott">
+        <div class="ott-glow" aria-hidden="true"></div>
+        <div class="ott-top">
+          <span class="ott-badge">Any Country</span>
+          <span class="ott-tag">Lowest Price</span>
+        </div>
+        <h3>International Number Available</h3>
+        <p class="ott-sub">Any Country Number &bull; Instant WhatsApp Delivery</p>
+        <div class="ott-price">
+          <span class="ott-just">Guaranteed</span>
+          <strong>Lowest Price</strong>
+          <span class="ott-dur">/ any country</span>
+        </div>
+        <div class="ott-steps" aria-label="How ordering works">
+          <span><b>01</b> Enter Number</span>
+          <span><b>02</b> Tap Order</span>
+          <span><b>03</b> Quick Setup</span>
+        </div>
+        <div class="ott-form">
+          <label class="ott-label" for="intlPhone">Apna WhatsApp / Phone Number</label>
+          <input class="ott-input" id="intlPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. +91 98765 43210">
+          <p class="ott-err" role="alert" hidden></p>
+          <a class="btn ott-btn" href="https://wa.me/18125862243?text=Hi!%20Mujhe%20International%20Number%20(Any%20Country%20-%20Lowest%20Price)%20chahiye." target="_blank" rel="noopener">Order Now on WhatsApp<span class="arr" aria-hidden="true">→</span></a>
+          <button class="btn ghost ott-share" type="button">Copy Deal Link to Share</button>
+        </div>
+      </article>
+    </div>
+  </section>
   <section id="contact"><div class="contact"><h2>Let's talk</h2><span class="mail" id="mail"></span><button class="btn" id="copy" type="button">Copy email</button><div class="links" id="links"></div></div></section>
 </main>
 <footer id="foot"></footer>
@@ -304,6 +365,26 @@ nav a.on,nav a:hover{color:var(--text)}
 .a2{background:linear-gradient(145deg,#4169ff55,#0000 45%),linear-gradient(25deg,#0000 55%,#b4a0ff33 56% 70%,#0000 71%),#080811;animation:none}
 .a3{background:#0b0a17}.a3::before,.a3::after{animation-duration:14s;opacity:.55}
 .a4{background:conic-gradient(from 20deg at 70% 60%,#080811,#4169ff55,#080811,#d99a9144,#080811);animation:none}
+.ott-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,420px));gap:20px;margin-top:24px}
+.ott-card{display:flex;flex-direction:column;gap:14px;padding:28px;border:1px solid var(--line);border-radius:6px;position:relative;overflow:hidden;background:linear-gradient(145deg,#120d26d9,#080811d9);box-shadow:0 18px 50px #00000066}
+.ott-card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--amber),var(--coral))}
+.ott-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ott-badge,.ott-tag{font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:3px}
+.ott-badge{background:#793bff26;border:1px solid var(--cyan);color:var(--cyan)}
+.ott-tag{background:#d99a911f;border:1px solid #d99a9155;color:var(--coral)}
+.ott-card h3{margin:2px 0 0;font:600 32px/1.12 var(--display);color:var(--text)}
+.ott-sub{margin:0;font-size:14px;color:var(--mute)}
+.ott-price{display:flex;align-items:baseline;gap:8px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ott-just{font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+.ott-price strong{font:600 clamp(36px,5vw,48px)/1 var(--display);color:var(--text)}
+.ott-dur{font-size:14px;color:var(--mute)}
+.ott-form{display:flex;flex-direction:column;gap:10px;margin-top:2px}
+.ott-label{font-size:12px;letter-spacing:.04em;color:var(--mute)}
+.ott-input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:3px;border:1px solid var(--line);background:#030306cc;color:var(--text);font:500 14px var(--body);outline:none;transition:border-color .2s,box-shadow .2s}
+.ott-input::placeholder{color:#a3a3b680}
+.ott-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #b4a0ff24}
+.ott-err{margin:0;font-size:12px;color:var(--coral)}
+.ott-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;text-align:center;margin-top:4px;cursor:pointer;text-decoration:none}
 .contact{background:none;border-radius:0;border-top:1px solid var(--line);text-align:left;padding:48px 0 0;max-width:640px}
 .contact h2{font-size:clamp(54px,9vw,110px)}
 .mail{font:500 clamp(22px,3.6vw,36px) var(--display)}
@@ -318,6 +399,37 @@ nav a.on,nav a:hover{color:var(--text)}
 #cmdBtn{left:calc(232px + env(safe-area-inset-left,0px))}
 #askBtn{right:calc(12px + env(safe-area-inset-right,0px));border-color:var(--cyan)}
 #ask{background:#080811f7;bottom:calc(66px + env(safe-area-inset-bottom,0px));box-shadow:0 20px 60px #000}
+.ask-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.ask-vbtn{background:#793bff26;border:1px solid var(--cyan);color:var(--cyan);font:600 11px var(--body);padding:4px 9px;border-radius:3px;cursor:pointer;white-space:nowrap}
+.ask-vbtn[aria-pressed="false"]{background:transparent;border-color:var(--line);color:var(--mute)}
+.ask-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.ask-title small{flex-basis:100%}
+.ask-wave{display:inline-flex;align-items:center;gap:2px;height:14px;opacity:.28;transition:opacity .25s}
+.ask-wave i{display:block;width:2px;height:4px;border-radius:2px;background:var(--cyan)}
+.ask-wave.on{opacity:1}
+.ask-wave.on i{animation:uw .65s ease-in-out infinite alternate}
+.ask-wave.on i:nth-child(2){animation-delay:.12s}
+.ask-wave.on i:nth-child(3){animation-delay:.24s}
+.ask-wave.on i:nth-child(4){animation-delay:.36s}
+@keyframes uw{from{height:4px}to{height:14px}}
+.ask-form{display:flex;gap:8px;align-items:center}
+.ask-form input{flex:1;min-width:0}
+.ask-mic{flex:0 0 auto;width:38px;height:38px;border-radius:3px;border:1px solid var(--line);background:#030306cc;color:var(--text);cursor:pointer;display:grid;place-items:center;font-size:15px;transition:border-color .2s,background .2s,box-shadow .2s}
+.ask-mic:hover{border-color:var(--cyan)}
+.ask-mic.rec{border-color:var(--coral);background:#d99a9126;box-shadow:0 0 0 3px #d99a912e;animation:pulseDot 1.1s ease-in-out infinite}
+.ott-head{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px}
+.ott-head h2{margin:0}
+.ott-live{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#a7f3d0;background:#10b9811a;border:1px solid #10b9814d;padding:7px 12px;border-radius:999px}
+.ott-live i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:pulseDot 1.6s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.ott-card{transform-style:preserve-3d;transition:transform .22s ease-out,border-color .25s,box-shadow .25s}
+.ott-card:hover{border-color:#b4a0ff66;box-shadow:0 24px 64px #00000088,0 0 32px #793bff24}
+.ott-glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),#b4a0ff24,transparent 65%)}
+.ott-card:hover .ott-glow{opacity:1}
+.ott-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:11px;color:var(--mute);background:#03030680;border:1px solid var(--line);border-radius:4px;padding:10px}
+.ott-steps span{display:flex;flex-direction:column;gap:2px}
+.ott-steps b{color:var(--cyan);font:700 10px var(--body);letter-spacing:.08em}
+.ott-share{width:100%;justify-content:center;font-size:12px;padding:10px 14px}
 #bar{height:2px;background:linear-gradient(90deg,var(--blue),var(--amber),var(--coral))}
 /* right rail */
 #rail{position:fixed;right:14px;top:50%;translate:0 -50%;z-index:25;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -587,6 +699,7 @@ const ANSWERS = [
   ["VoxLuma", /vox|app|english/i, "VoxLuma is Rohit's AI app for learning English. It's released.", "work"],
   ["Gaming", /bgmi|game|gaming|dax|sensi|claw/i, "Rohit plays BGMI as D A X. His in-game ID is 5508909386.", "work"],
   ["Education", /stud|college|educat|b\.?tech|degree/i, "He is doing B.Tech CSE (AI & ML) at United Institute of Technology, Prayagraj.", "journey"],
+  ["Paid OTT", /ott|prime|amazon|299|order|whatsapp|buy|plan|international|country|number|virtual/i, "Amazon Prime Video (6 Months) is available for just ₹299, and International Numbers for any country are available at the lowest price. Enter your number in the Paid OTT section to order on WhatsApp.", "ott"],
   ["Contact", /contact|email|mail|hire|linkedin|github/i, "You can email him at " + ME.email + ".", "contact"]
 ];
 const log = $("log");
@@ -594,12 +707,12 @@ function say(text, who) { const m = el("p", who, text); log.append(m); log.scrol
 function jump(id) { warp = calm ? 0 : 1; $(id).scrollIntoView({behavior: calm ? "auto" : "smooth"}); }
 function answer(q) {
   say(q, "you");
-  const hit = ANSWERS.find(a => a[0] === q) || [ANSWERS[3], ANSWERS[2], ANSWERS[0], ANSWERS[5], ANSWERS[4], ANSWERS[1]].find(a => a[1].test(q));
+  const hit = ANSWERS.find(a => a[0] === q) || [ANSWERS[5], ANSWERS[3], ANSWERS[2], ANSWERS[0], ANSWERS[6], ANSWERS[4], ANSWERS[1]].find(a => a[1].test(q));
   say(hit ? hit[2] : "I only know about Rohit's skills, projects, VoxLuma, education and contact details.");
   if (hit) jump(hit[3]);
 }
 ANSWERS.forEach(a => { const b = el("button", "", a[0]); b.type = "button"; b.onclick = () => answer(a[0]); $("quick").append(b); });
-say("Hello. I'm Ultron's guide mode. What do you want to know about Rohit?");
+say("Namaste! I'm Ultron, Rohit's guide. What would you like to know about Rohit or Paid OTT?");
 $("form").onsubmit = e => { e.preventDefault(); const q = $("msg").value.trim(); if (q) answer(q); $("msg").value = ""; };
 $("askBtn").onclick = () => { const open = $("ask").hidden; $("ask").hidden = !open; $("askBtn").setAttribute("aria-expanded", open); $("askBtn").textContent = open ? "Close" : "Ask Ultron"; };
 document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => warp = calm ? 0 : 1));
@@ -614,14 +727,64 @@ on($("grav"), "click", () => {
 });
 worlds.forEach((w, k) => on(w, "click", () => { wake(); sfx.planet(k); }));
 document.querySelectorAll("nav a, .btns a").forEach(a => on(a, "click", () => { wake(); sfx.warp(); }));
-on($("askBtn"), "click", () => { wake(); setTimeout(() => $("ask").hidden ? sfx.shut() : sfx.boot(), 30); if ($("ask").hidden && window.speechSynthesis) speechSynthesis.cancel(); });
+on($("askBtn"), "click", () => { wake(); setTimeout(() => { if ($("ask").hidden) { sfx.shut(); if (window.speechSynthesis) speechSynthesis.cancel(); } else { sfx.boot(); if ($("log").children.length === 1) speak($("log").firstElementChild.textContent); } }, 40); });
 on($("msg"), "keydown", sfx.key);
 on($("copy"), "click", () => { wake(); sfx.ding(); });
 document.querySelectorAll(".card, .tile, .chips li, .links a").forEach(e => on(e, "pointerenter", sfx.hover));
+let ultronVoiceOn = true, indianVoice = null;
+function pickIndianVoice() {
+  if (!window.speechSynthesis) return null;
+  const voices = speechSynthesis.getVoices() || [];
+  if (!voices.length) return null;
+  const score = (v) => {
+    const lang = (v.lang || "").toLowerCase().replace("_", "-");
+    const name = (v.name || "").toLowerCase();
+    let s = 0;
+    if (lang === "en-in") s += 100;
+    else if (lang === "hi-in") s += 85;
+    else if (lang.endsWith("-in")) s += 75;
+    if (/india|indian|hindi|prabhat|neerja|rishi|ravi|heera|veena|lekha|swara|madhur/.test(name)) s += 50;
+    if (/natural|neural|online|google/.test(name)) s += 20;
+    if (/prabhat|rishi|ravi|madhur|male/.test(name)) s += 8;
+    return s;
+  };
+  const ranked = [...voices].sort((a, b) => score(b) - score(a));
+  return score(ranked[0]) > 0 ? ranked[0] : null;
+}
+if (window.speechSynthesis) {
+  indianVoice = pickIndianVoice();
+  speechSynthesis.onvoiceschanged = () => { indianVoice = pickIndianVoice(); };
+}
+const voiceBtn = $("ultronVoiceBtn");
+if (voiceBtn) {
+  voiceBtn.onclick = () => {
+    ultronVoiceOn = !ultronVoiceOn;
+    voiceBtn.setAttribute("aria-pressed", ultronVoiceOn);
+    voiceBtn.textContent = ultronVoiceOn ? "Voice: ON (IN)" : "Voice: OFF";
+    if (!ultronVoiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  };
+}
+function cleanForIndianSpeech(text) {
+  return String(text || "")
+    .replace(/₹\s*(\d+)/g, "$1 rupees")
+    .replace(/\bB\.Tech\b/gi, "B Tech")
+    .replace(/\bCSE\b/g, "C S E")
+    .replace(/\bOTT\b/g, "O T T")
+    .replace(/\bBGMI\b/g, "B G M I");
+}
 function speak(text) {
-  if (!soundOn || !window.speechSynthesis) return;
+  if (!ultronVoiceOn || !window.speechSynthesis) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text); u.volume = volume; u.pitch = .6; u.rate = 1; u.lang = "en-IN"; speechSynthesis.speak(u);
+  const u = new SpeechSynthesisUtterance(cleanForIndianSpeech(text));
+  const v = indianVoice || (indianVoice = pickIndianVoice());
+  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "en-IN"; }
+  u.volume = Math.max(volume, 0.85);
+  u.pitch = 1.0;
+  u.rate = 0.98;
+  const wave = $("ultronWave");
+  u.onstart = () => wave && wave.classList.add("on");
+  u.onend = u.onerror = () => wave && wave.classList.remove("on");
+  speechSynthesis.speak(u);
 }
 const reply = () => setTimeout(() => { sfx.boot(); const m = $("log").lastElementChild; if (m) speak(m.textContent); }, 60);
 on($("quick"), "click", e => { if (e.target.tagName === "BUTTON") { wake(); reply(); } });
@@ -683,7 +846,7 @@ const World = { dim:"obsidian", quality:2, manual:false, section:0, moving:!calm
   shatter() { this.burst = 1; this.dirty = true; }
 };
 World.setDim(store.get("dim", "obsidian"), false);
-const SECTIONS = [["home","Home"],["about","About"],["skills","Skills"],["work","Projects"],["journey","Journey"],["contact","Contact"]];
+const SECTIONS = [["home","Home"],["about","About"],["skills","Skills"],["work","Projects"],["journey","Journey"],["ott","Paid OTT"],["contact","Contact"]];
 const isTall = () => innerWidth / innerHeight < .9;
 
 function crystalWorld() {
@@ -795,8 +958,8 @@ function crystalWorld() {
     const tall = isTall(), wide = Math.min(3.1, cam.aspect * 2);
     if (World.inspect) return [0, -.1, tall ? .7 : 1.02, 1, 0];
     return (tall
-      ? [[0,1.6,.62,1,0],[0,0,.7,.28,1],[0,0,.8,.2,2],[0,0,.65,.26,3],[0,0,.7,.2,1],[0,-.6,.72,.4,4]]
-      : [[wide,.1,1.18,1,0],[wide,0,.95,.8,1],[0,0,1.1,.22,2],[0,0,1.35,.3,3],[wide*1.15,0,.8,.35,1],[wide,0,1.05,.9,4]])[i];
+      ? [[0,1.6,.62,1,0],[0,0,.7,.28,1],[0,0,.8,.2,2],[0,0,.65,.26,3],[0,0,.7,.2,1],[0,0,.68,.26,2],[0,-.6,.72,.4,4]]
+      : [[wide,.1,1.18,1,0],[wide,0,.95,.8,1],[0,0,1.1,.22,2],[0,0,1.35,.3,3],[wide*1.15,0,.8,.35,1],[wide*1.05,0,.88,.5,2],[wide,0,1.05,.9,4]])[i] || [wide,0,1.05,.9,4];
   };
   let weight = [1,0,0,0,0], last = 0, frames = 0, since = 0;
   const tmp = new T.Color(), v = new T.Vector3(), P = new T.Vector3();
@@ -985,7 +1148,7 @@ if (matchMedia("(pointer:fine)").matches && !calm) {
   let tx = -99, ty = -99, x = -99, y = -99;
   addEventListener("pointermove", e => {
     tx = e.clientX; ty = e.clientY;
-    const t = e.target, label = t.closest(".world,[data-open]") ? "Open" : t.closest(".orb,#uni") ? "Drag" : t.closest(".card,.shots figure") ? "View" : t.closest("a,button") ? "" : World.inspect || t.closest(".hero") ? "Drag" : null;
+    const t = e.target, label = t.closest(".ott-card") ? "Order" : t.closest(".world,[data-open]") ? "Open" : t.closest(".orb,#uni") ? "Drag" : t.closest(".card,.shots figure") ? "View" : t.closest("a,button") ? "" : World.inspect || t.closest(".hero") ? "Drag" : null;
     ring.classList.toggle("big", !!label); ring.textContent = label || "";
   }, { passive:true });
   (function follow() { x += (tx - x) * .22; y += (ty - y) * .22; ring.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(follow); })();
@@ -1038,4 +1201,124 @@ if (!calm && "IntersectionObserver" in window) {
   }), {threshold:.15});
   document.querySelectorAll("section").forEach(s => { if (s.getBoundingClientRect().top > innerHeight) { s.classList.add("wait"); io.observe(s); } });
 }
+
+/* Paid OTT & International Number Cards: WhatsApp Redirect, 3D Holographic Tilt, Copy Deal */
+(() => {
+  const WA_NUMBER = "18125862243";
+  const allowTilt = matchMedia("(pointer:fine)").matches && !calm;
+
+  document.querySelectorAll(".ott-card").forEach((card) => {
+    const plan = card.dataset.plan || "Paid OTT Plan";
+    const phoneInput = card.querySelector(".ott-input");
+    const errEl = card.querySelector(".ott-err");
+    const orderBtn = card.querySelector(".ott-btn");
+    const shareBtn = card.querySelector(".ott-share");
+
+    const buildWaUrl = (customerNum) => {
+      const text = `Hi! Mujhe ${plan} chahiye.\n\nOrder Details:\n- Plan: ${plan}\n- Mera Number: ${customerNum}`;
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+    };
+
+    if (phoneInput && orderBtn) {
+      phoneInput.addEventListener("input", () => {
+        if (errEl) errEl.hidden = true;
+        const val = phoneInput.value.trim();
+        if (val) orderBtn.href = buildWaUrl(val);
+      });
+
+      orderBtn.addEventListener("click", (e) => {
+        const num = phoneInput.value.trim();
+        const digits = num.replace(/\D/g, "");
+        if (digits.length < 7) {
+          e.preventDefault();
+          if (errEl) {
+            errEl.textContent = "Please apna valid WhatsApp / phone number daalein pehle.";
+            errEl.hidden = false;
+          }
+          phoneInput.focus();
+          return;
+        }
+        orderBtn.href = buildWaUrl(num);
+      });
+    }
+
+    if (allowTilt) {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        card.style.setProperty("--mx", x + "px");
+        card.style.setProperty("--my", y + "px");
+        const rx = ((y / r.height) - 0.5) * -7;
+        const ry = ((x / r.width) - 0.5) * 7;
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+    }
+
+    if (shareBtn) {
+      shareBtn.onclick = async () => {
+        const shareText = card.dataset.share || `${plan} - Order on WhatsApp: https://gamingmrtracks-beep.github.io/#ott`;
+        try {
+          if (navigator.clipboard) await navigator.clipboard.writeText(shareText);
+          if (typeof sfx !== "undefined") sfx.ding();
+          if (typeof toast === "function") toast("Deal link copied! Share with friends.");
+        } catch (e) {
+          if (typeof toast === "function") toast("Link: https://gamingmrtracks-beep.github.io/#ott");
+        }
+      };
+    }
+  });
+
+  /* Ultron Mic Voice Input (Indian English / Hinglish) */
+  const micBtn = $("micBtn");
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (micBtn) {
+    if (!SR) {
+      micBtn.hidden = true;
+    } else {
+      let rec = null, listening = false;
+      micBtn.onclick = () => {
+        if (listening && rec) { rec.stop(); return; }
+        rec = new SR();
+        rec.lang = "en-IN";
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        listening = true;
+        micBtn.classList.add("rec");
+        micBtn.title = "Listening... speak now";
+        if (window.speechSynthesis) speechSynthesis.cancel();
+        rec.onresult = (ev) => {
+          const transcript = ev.results?.[0]?.[0]?.transcript?.trim();
+          if (transcript) {
+            answer(transcript);
+            reply();
+          }
+        };
+        rec.onerror = () => {
+          if (typeof toast === "function") toast("Mic permission chahiye ya dubara try karein.");
+        };
+        rec.onend = () => {
+          listening = false;
+          micBtn.classList.remove("rec");
+          micBtn.title = "Speak to Ultron (Indian English / Hinglish)";
+        };
+        try { rec.start(); } catch (e) { listening = false; micBtn.classList.remove("rec"); }
+      };
+    }
+  }
+
+  /* Add quick order commands to Menu ⌘K */
+  if (typeof COMMANDS !== "undefined") {
+    COMMANDS.splice(SECTIONS.length, 0,
+      ["Order Amazon Prime (₹299)", "deal", () => {
+        go("ott");
+        setTimeout(() => { const p = $("ottPhone"); if (p) p.focus(); }, 500);
+      }],
+      ["Order International Number (Any Country)", "deal", () => {
+        go("ott");
+        setTimeout(() => { const p = $("intlPhone"); if (p) p.focus(); }, 500);
+      }]
+    );
+  }
+})();
 </script>
