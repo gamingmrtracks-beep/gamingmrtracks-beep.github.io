@@ -1,3 +1,7 @@
+
+index.html
+
+100%
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
@@ -300,6 +304,50 @@ footer{padding-bottom:110px}
     </div>
   </section>
   <section id="contact"><div class="contact"><h2>Let's talk</h2><span class="mail" id="mail"></span><button class="btn" id="copy" type="button">Copy email</button><div class="links" id="links"></div></div></section>
+  <section id="secretDash" hidden aria-label="Secret Visitor Analytics Dashboard">
+    <div class="dash-wrap">
+      <div class="dash-head">
+        <div>
+          <span class="dash-pill"><i aria-hidden="true"></i>Secret Admin View</span>
+          <h2>Visitor Dashboard</h2>
+          <p class="dash-sub" id="dashStatus">Syncing live global visitor stats...</p>
+        </div>
+        <div class="dash-actions">
+          <button class="btn ghost dash-btn" id="dashRefresh" type="button">↻ Refresh</button>
+          <button class="btn ghost dash-btn" id="dashClose" type="button">Lock &amp; Hide</button>
+        </div>
+      </div>
+      <div class="dash-kpis">
+        <div class="dash-kpi">
+          <span class="dash-klabel">Overall Visitors</span>
+          <strong class="dash-kval" id="kpiOverall">—</strong>
+          <small>All-time live visits</small>
+        </div>
+        <div class="dash-kpi">
+          <span class="dash-klabel">Recent (Today)</span>
+          <strong class="dash-kval" id="kpiToday">—</strong>
+          <small id="kpiTodayDate">Today (IST)</small>
+        </div>
+        <div class="dash-kpi">
+          <span class="dash-klabel">Last 7 Days</span>
+          <strong class="dash-kval" id="kpiWeek">—</strong>
+          <small>Recent weekly traffic</small>
+        </div>
+        <div class="dash-kpi">
+          <span class="dash-klabel">WhatsApp Order Clicks</span>
+          <strong class="dash-kval" id="kpiOrders">—</strong>
+          <small>Paid OTT &amp; Intl. Number</small>
+        </div>
+      </div>
+      <div class="dash-chart-box">
+        <div class="dash-chart-head">
+          <span>Recent 7-Day Visitor Trend</span>
+          <small id="dashUpdated">Updated just now</small>
+        </div>
+        <div class="dash-bars" id="dashBars"></div>
+      </div>
+    </div>
+  </section>
 </main>
 <footer id="foot"></footer>
 
@@ -430,6 +478,30 @@ nav a.on,nav a:hover{color:var(--text)}
 .ott-steps span{display:flex;flex-direction:column;gap:2px}
 .ott-steps b{color:var(--cyan);font:700 10px var(--body);letter-spacing:.08em}
 .ott-share{width:100%;justify-content:center;font-size:12px;padding:10px 14px}
+#secretDash{padding-top:32px;padding-bottom:60px}
+.dash-wrap{border:1px solid var(--line);border-radius:8px;padding:clamp(22px,4vw,36px);background:linear-gradient(145deg,#120d26e6,#080811eb);backdrop-filter:blur(12px);box-shadow:0 24px 64px #00000080;position:relative;overflow:hidden}
+.dash-wrap::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--amber),var(--coral))}
+.dash-head{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:24px}
+.dash-head h2{margin:8px 0 4px;font-size:clamp(32px,5vw,48px)}
+.dash-sub{margin:0;font-size:13px;color:var(--mute)}
+.dash-pill{display:inline-flex;align-items:center;gap:7px;font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);background:#793bff26;border:1px solid var(--cyan);padding:6px 10px;border-radius:999px}
+.dash-pill i{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:pulseDot 1.6s ease-in-out infinite}
+.dash-actions{display:flex;gap:10px;flex-wrap:wrap}
+.dash-btn{padding:9px 14px;font-size:12px}
+.dash-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:22px}
+.dash-kpi{background:#03030699;border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.dash-klabel{font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.dash-kval{font:600 clamp(30px,4vw,42px)/1.05 var(--display);color:var(--text)}
+.dash-kpi small{font-size:12px;color:var(--coral)}
+.dash-chart-box{background:#03030699;border:1px solid var(--line);border-radius:6px;padding:18px}
+.dash-chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;font-size:13px;color:var(--text)}
+.dash-chart-head small{color:var(--mute);font-size:12px}
+.dash-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:132px;padding-top:18px}
+.dash-bar-col{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.dash-bar-num{font-size:11px;font-weight:600;color:var(--cyan)}
+.dash-bar{width:100%;max-width:44px;min-height:6px;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--cyan),var(--amber));transition:height .45s ease}
+.dash-bar.today{background:linear-gradient(180deg,var(--coral),var(--amber))}
+.dash-bar-lbl{font-size:11px;color:var(--mute);white-space:nowrap}
 #bar{height:2px;background:linear-gradient(90deg,var(--blue),var(--amber),var(--coral))}
 /* right rail */
 #rail{position:fixed;right:14px;top:50%;translate:0 -50%;z-index:25;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -707,6 +779,11 @@ function say(text, who) { const m = el("p", who, text); log.append(m); log.scrol
 function jump(id) { warp = calm ? 0 : 1; $(id).scrollIntoView({behavior: calm ? "auto" : "smooth"}); }
 function answer(q) {
   say(q, "you");
+  if (q.trim().toLowerCase() === "dash") {
+    say("Secret code accepted. Opening your live visitor dashboard at the bottom.");
+    if (window.openSecretDash) window.openSecretDash();
+    return;
+  }
   const hit = ANSWERS.find(a => a[0] === q) || [ANSWERS[5], ANSWERS[3], ANSWERS[2], ANSWERS[0], ANSWERS[6], ANSWERS[4], ANSWERS[1]].find(a => a[1].test(q));
   say(hit ? hit[2] : "I only know about Rohit's skills, projects, VoxLuma, education and contact details.");
   if (hit) jump(hit[3]);
@@ -1321,4 +1398,147 @@ if (!calm && "IntersectionObserver" in window) {
     );
   }
 })();
+
+/* Secret Visitor Analytics Dashboard (Unlock by typing "dash" in Ultron) */
+(() => {
+  const NS = "gamingmrtracks-beep-site";
+  const API = "https://abacus.jasoncameron.dev";
+  const fmtIstDate = (d) => {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(d);
+    const get = (t) => parts.find(p => p.type === t)?.value || "";
+    return `${get("year")}-${get("month")}-${get("day")}`;
+  };
+  const shortLabel = (d) => new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata", day: "numeric", month: "short"
+  }).format(d);
+
+  const todayKey = () => "day-" + fmtIstDate(new Date());
+
+  const apiCall = async (mode, key) => {
+    try {
+      const r = await fetch(`${API}/${mode}/${NS}/${key}`, { cache: "no-store" });
+      if (r.status === 404) return 0;
+      if (!r.ok) return null;
+      const data = await r.json();
+      return typeof data.value === "number" ? data.value : null;
+    } catch (e) {
+      return null;
+    }
+  };
+
+  /* Local fallback tracking so dashboard still works offline/preview */
+  const bumpLocal = (key) => {
+    try {
+      const k = "gm_stat_" + key;
+      const n = (+localStorage.getItem(k) || 0) + 1;
+      localStorage.setItem(k, String(n));
+      return n;
+    } catch (e) { return 1; }
+  };
+  const readLocal = (key) => {
+    try { return +localStorage.getItem("gm_stat_" + key) || 0; } catch (e) { return 0; }
+  };
+
+  /* Count 1 visit per browser tab session */
+  const trackVisit = async () => {
+    try {
+      if (sessionStorage.getItem("gm_visited_v1")) return;
+      sessionStorage.setItem("gm_visited_v1", "1");
+    } catch (e) {}
+    const tKey = todayKey();
+    bumpLocal("overall");
+    bumpLocal(tKey);
+    await Promise.all([apiCall("hit", "overall"), apiCall("hit", tKey)]);
+  };
+  trackVisit();
+
+  /* Track WhatsApp Order button clicks */
+  document.querySelectorAll(".ott-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".ott-card");
+      const inp = card ? card.querySelector(".ott-input") : null;
+      const digits = inp ? inp.value.replace(/\D/g, "") : "";
+      if (digits.length >= 7) {
+        bumpLocal("ott-clicks");
+        apiCall("hit", "ott-clicks");
+      }
+    });
+  });
+
+  const renderDash = async () => {
+    const statusEl = $("dashStatus");
+    const barsEl = $("dashBars");
+    if (statusEl) statusEl.textContent = "Syncing live global visitor stats...";
+
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(Date.now() - i * 86400000);
+      days.push({ key: "day-" + fmtIstDate(d), label: i === 0 ? "Today" : shortLabel(d), isToday: i === 0 });
+    }
+
+    const [overallApi, ordersApi, ...dayValsApi] = await Promise.all([
+      apiCall("get", "overall"),
+      apiCall("get", "ott-clicks"),
+      ...days.map(d => apiCall("get", d.key))
+    ]);
+
+    const liveOk = overallApi !== null;
+    const overall = liveOk ? overallApi : readLocal("overall");
+    const orders = ordersApi !== null ? ordersApi : readLocal("ott-clicks");
+    const dayCounts = days.map((d, idx) => dayValsApi[idx] !== null ? dayValsApi[idx] : readLocal(d.key));
+    const todayVal = dayCounts[dayCounts.length - 1] || 0;
+    const weekTotal = dayCounts.reduce((a, b) => a + b, 0);
+
+    if ($("kpiOverall")) $("kpiOverall").textContent = overall.toLocaleString("en-IN");
+    if ($("kpiToday")) $("kpiToday").textContent = todayVal.toLocaleString("en-IN");
+    if ($("kpiWeek")) $("kpiWeek").textContent = weekTotal.toLocaleString("en-IN");
+    if ($("kpiOrders")) $("kpiOrders").textContent = orders.toLocaleString("en-IN");
+    if ($("kpiTodayDate")) $("kpiTodayDate").textContent = shortLabel(new Date()) + " (IST)";
+
+    const maxVal = Math.max(1, ...dayCounts);
+    if (barsEl) {
+      barsEl.replaceChildren(...days.map((d, idx) => {
+        const c = dayCounts[idx];
+        const col = el("div", "dash-bar-col");
+        col.append(el("span", "dash-bar-num", String(c)));
+        const bar = el("div", "dash-bar" + (d.isToday ? " today" : ""));
+        bar.style.height = Math.max(8, Math.round((c / maxVal) * 86)) + "px";
+        col.append(bar);
+        col.append(el("span", "dash-bar-lbl", d.label));
+        return col;
+      }));
+    }
+
+    const nowStr = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit"
+    }).format(new Date());
+    if ($("dashUpdated")) $("dashUpdated").textContent = "Updated " + nowStr + " IST";
+    if (statusEl) {
+      statusEl.textContent = liveOk
+        ? "Global live counter active across all visitors & devices."
+        : "Offline/preview mode: showing local browser stats (global sync works on live site).";
+    }
+  };
+
+  window.openSecretDash = () => {
+    const sec = $("secretDash");
+    if (!sec) return;
+    sec.hidden = false;
+    renderDash();
+    setTimeout(() => sec.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }), 80);
+  };
+
+  const refBtn = $("dashRefresh");
+  if (refBtn) refBtn.onclick = () => { if (typeof sfx !== "undefined") sfx.ding(); renderDash(); };
+
+  const closeBtn = $("dashClose");
+  if (closeBtn) closeBtn.onclick = () => {
+    const sec = $("secretDash");
+    if (sec) sec.hidden = true;
+    if (typeof toast === "function") toast("Secret dashboard locked & hidden.");
+  };
+})();
 </script>
+Displaying index.html.
