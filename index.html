@@ -123,6 +123,10 @@ body.heavy .float{animation:none}
 .world span{position:absolute;top:100%;left:50%;translate:-50% 6px;white-space:nowrap;font:800 13px var(--body);color:var(--text)}
 .world[aria-pressed=true]{outline:2px dashed var(--c);outline-offset:6px}
 #info{text-align:center;min-height:5em;margin:8px auto 28px;max-width:34em}
+.vox-download{margin-top:14px;display:grid;justify-items:start;gap:7px}
+.vox-download a.btn{display:inline-flex;text-decoration:none;align-items:center;min-height:44px}
+.vox-download small{font:500 12px/1.4 var(--body);color:var(--mute)}
+#info .vox-download{justify-items:center}
 #info b{display:block;font:500 20px var(--display)}
 #ask{position:fixed;z-index:31;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(78px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100% - 32px));background:#100e2ef5;border:1px solid var(--cyan);border-radius:20px;padding:16px;box-sizing:border-box;box-shadow:0 0 40px #b4a0ff44;font-size:15px}
 #log{height:190px;overflow-y:auto;margin:8px 0}
@@ -482,7 +486,7 @@ const ME = {
   about: ["I'm Rohit Mishra, a B.Tech Computer Science (AI & ML) student at United Institute of Technology, Prayagraj. I released VoxLuma, an AI app for learning English, and I have an AI assistant called Ultron.",
           "I'm looking for a challenging role where I can use my programming and problem-solving skills on innovative projects."],
   skills: ["Python","C","C++","Machine Learning","Scikit-learn","Generative AI","Prompt Engineering","DSA","OOPs","DBMS","Operating Systems","Computer Networks","Git","GitHub","VS Code","Jupyter","Streamlit"],
-  projects: [["VoxLuma","An AI English learning app. Released."],
+  projects: [["VoxLuma","Practice spoken English on Android. Tap to speak and hear your AI coach reply."],
              ["Ultron","My AI assistant."],
              ["Smart Blind Stick","Completed. Obstacle detection, emergency alerts and GPS live tracking for visually impaired people."],
              ["Gaming","My BGMI profile, ID and screenshots."]],
@@ -536,9 +540,17 @@ function wake() {
 addEventListener("pointerdown", wake, true); addEventListener("keydown", wake, true);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 ME.about.forEach(t => $("aboutText").append(el("p", "", t)));
+function voxDownload(){
+  const panel=el("div","vox-download"), link=el("a","btn","↓ Download APK");
+  link.href="https://github.com/gamingmrtracks-beep/gamingmrtracks-beep.github.io/releases/download/voxluma-v1.0.1-test/VOXLUMA-1.0.1.apk";
+  link.setAttribute("aria-label","Download APK for VoxLuma 1.0.1 on Android");
+  panel.append(link,el("small","","Android · v1.0.1 · 62.4 MB · Test build"));
+  return panel;
+}
 ME.projects.forEach(([n, d], k) => {
   const c = el("article", "card"), x = el("div", "txt");
   x.append(el("h3", "", n), el("p", "", d)); c.append(el("div", "art a" + (k % 4 + 1)), x);
+  if(n==="VoxLuma"){ c.id="voxluma"; x.append(voxDownload()); }
   const f = el("div", "float"); f.style.setProperty("--d", -k * 1.7 + "s"); f.append(c); $("projectList").append(f);
   if (!calm) {
     c.onpointermove = e => { const r = c.getBoundingClientRect();
@@ -637,6 +649,7 @@ const worlds = ME.projects.map(([n, d], k) => {
 function pick(k) {
   picked = k; worlds.forEach((w, i) => w.setAttribute("aria-pressed", i === k));
   info.replaceChildren(el("b", "", ME.projects[k][0]), el("span", "", ME.projects[k][1]));
+  if (ME.projects[k][0]==="VoxLuma") info.append(voxDownload());
 }
 pick(0);
 function orbit() {
@@ -670,7 +683,7 @@ grav.onclick = () => {
 const ANSWERS = [
   ["Skills", /skill|python|language|tech|know/i, "Rohit works with " + ME.skills.join(", ") + ".", "skills"],
   ["Projects", /project|built|made|stick|image|work/i, "His projects: " + ME.projects.map(x => x[0]).join(", ") + ".", "work"],
-  ["VoxLuma", /vox|app|english/i, "VoxLuma is Rohit's AI app for learning English. It's released.", "work"],
+  ["VoxLuma", /vox|app|english/i, "VoxLuma helps you practice spoken English. Download the Android test build from the VoxLuma project card.", "work"],
   ["Gaming", /bgmi|game|gaming|dax|sensi|claw/i, "Rohit plays BGMI as D A X. His in-game ID is 5508909386.", "work"],
   ["Education", /stud|college|educat|b\.?tech|degree/i, "He is doing B.Tech CSE (AI & ML) at United Institute of Technology, Prayagraj.", "journey"],
   ["Contact", /contact|email|mail|hire|linkedin|github/i, "You can email him at " + ME.email + ".", "contact"]
